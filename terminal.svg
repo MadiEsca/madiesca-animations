@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Optimized Shadow Terminal / RedOps — Fixed opacities + alignment -->
+<svg xmlns="http://www.w3.org/2000/svg"
+xmlns:xlink="http://www.w3.org/1999/xlink"
+viewBox="0 0 1200 360"
+width="1200" height="360" preserveAspectRatio="xMidYMid slice">
+<!-- ======================
+DEFINITIONS & STYLES
+====================== -->
+<defs>
+<!-- scanline pattern (slightly stronger for readability) -->
+<pattern id="scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
+<rect width="4" height="2" fill="#000" opacity="0.18"/>
+</pattern>
+<!-- vignette (slightly more visible) -->
+<radialGradient id="vignette" cx="50%" cy="42%" r="85%">
+<stop offset="0%" stop-color="#000" stop-opacity="0"/>
+<stop offset="100%" stop-color="#000" stop-opacity="0.58"/>
+</radialGradient>
+<!-- turbulence glitch (slightly reduced distortion = cleaner) -->
+<filter id="glitchFilter" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence id="turb" baseFrequency="0.42" numOctaves="1" seed="7" type="fractalNoise" result="noise"/>
+<animate xlink:href="#turb" attributeName="baseFrequency"
+      values="0.38;0.52;0.44;0.49;0.38"
+      dur="6s" repeatCount="indefinite" />
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+</filter>
+<!-- subtler RGB split -->
+<filter id="rgbSplit" x="-10%" y="-10%" width="120%" height="120%">
+<feOffset in="SourceGraphic" dx="-0.6" dy="0" result="left"/>
+<feOffset in="SourceGraphic" dx="0.6" dy="0" result="right"/>
+<feBlend in="left" in2="right" mode="screen" />
+<feColorMatrix type="saturate" values="0.85"/>
+</filter>
+<!-- panel glow -->
+<filter id="panelGlow" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="2.2" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+<!-- fonts + basic classes (raised contrast) -->
+<style><![CDATA[
+.bg { fill: #000; }
+.panel { fill: #050505; stroke: #210000; stroke-width: 1.2; }
+.title { font-family: ui-monospace, Menlo, Monaco, "Roboto Mono", monospace; font-size:30px; fill:#b10000; font-weight:700; }
+.sub { font-family: ui-monospace, Menlo, monospace; font-size:15px; fill:#7a0000; }
+.mono { font-family: ui-monospace, Menlo, "Roboto Mono"; fill:#a00000; font-weight:600; }
+.muted { font-family: ui-monospace, Menlo; font-size:12px; fill:#4d0000; }
+]]></style>
+</defs>
+<!-- ======================
+BACKGROUND
+====================== -->
+<rect class="bg" width="1200" height="360"/>
+<rect width="1200" height="360" fill="url(#scanlines)"/>
+<!-- ======================
+MAIN TERMINAL BOX
+====================== -->
+<g transform="translate(40,24)">
+<rect x="0" y="0" rx="12" ry="12" width="1120" height="300" class="panel"/>
+<rect x="0" y="0" rx="12" ry="12" width="1120" height="300" fill="url(#vignette)" opacity="0.22"/>
+<!-- left badge -->
+<g transform="translate(18,14)">
+<rect x="0" y="0" width="150" height="30" rx="6" fill="#090000" stroke="#240000"/>
+<text x="12" y="20" class="muted" style="opacity:0.85">STATUS: <tspan class="mono" font-size="13">ACTIVE</tspan></text>
+</g>
+<!-- right badge -->
+<g transform="translate(890,14)">
+<rect x="0" y="0" width="215" height="30" rx="6" fill="#090000" stroke="#240000"/>
+<text x="12" y="20" class="muted" style="opacity:0.85">USER: <tspan class="mono" font-size="13">MadiEsca</tspan></text>
+</g>
+<!-- TITLE -->
+<g transform="translate(32,64)" filter="url(#panelGlow)">
+<text class="title" x="0" y="0">▌ B0T4T — Shadow Terminal</text>
+</g>
+<text x="32" y="102" class="sub" style="opacity:0.92">
+build · break · harden
+</text>
+<!-- TERMINAL BLOCK (fixed position + stronger opacity) -->
+<g transform="translate(32,148)" filter="url(#glitchFilter)">
+<text class="mono" x="0" y="0" font-size="20" opacity="1">▌ system: ONLINE</text>
+<text class="mono" x="0" y="38" font-size="18" opacity="1">▌ mode: Cyber Student • Fullstack dev</text>
+<text class="mono" x="0" y="76" font-size="18" opacity="1">▌ activity: Developing • minimal footprint</text>
+<!-- pulse indicator aligned -->
+<g transform="translate(520,52)">
+<circle cx="8" cy="8" r="6.4" fill="#b00000">
+<animate attributeName="r" values="6.4;3;6.4" dur="1.1s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="1;0.55;1" dur="1.1s" repeatCount="indefinite"/>
+</circle>
+<text x="22" y="10" class="muted" style="opacity:0.88">commit-scan</text>
+</g>
+</g>
+<!-- RGB SHIFT (cleaner, higher opacity) -->
+<g transform="translate(32,64)" filter="url(#rgbSplit)" opacity="0.16">
+<text class="title" x="0" y="0">▌ B0T4T — Shadow Terminal</text>
+</g>
+<!-- RIGHT PANELS (aligned + spacing fixed) -->
+<g transform="translate(820,146)">
+<rect x="0" y="0" width="275" height="38" rx="6" fill="#0a0a0a" stroke="#2a0000"/>
+<text x="12" y="24" class="muted" style="opacity:0.9">
+CAPABILITIES: <tspan class="mono" font-size="12">Java • Python • Infra • Cloud</tspan>
+</text>
+<rect x="0" y="50" width="275" height="38" rx="6" fill="#0a0a0a" stroke="#2a0000"/>
+<text x="12" y="74" class="muted" style="opacity:0.9">
+PROJECTS: <tspan class="mono" font-size="12">FinYou • Kayzen • More Comming</tspan>
+</text>
+<rect x="0" y="100" width="275" height="38" rx="6" fill="#0a0a0a" stroke="#2a0000"/>
+<text x="12" y="124" class="muted" style="opacity:0.9">
+CONTACT: <tspan class="mono" font-size="12">marcosvinny354@gmail.com</tspan>
+</text>
+</g>
+</g>
+<!-- FOOTER -->
+<text x="20" y="346" class="muted" opacity="0.9">
+Classification: INFO LEAK COPY — Shadow Terminal • 2025
+</text>
+</svg>
