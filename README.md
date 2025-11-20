@@ -1,2 +1,2 @@
 # SVG-animations
-Pequenos Badgets criados para personalizar o README do perfil
+Pequenos Badges criados para personalizar o README do perfil
